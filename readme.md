@@ -1,4 +1,7 @@
-TAMC: "Tempering and Annealing" Monte Carlo
+# TAMC: "Tempering and Annealing" Monte Carlo
+
+[![Rust CI](https://github.com/SECQUOIA/tamc/actions/workflows/rust.yml/badge.svg)](https://github.com/SECQUOIA/tamc/actions/workflows/rust.yml)
+[![Coverage](https://github.com/SECQUOIA/tamc/actions/workflows/coverage.yml/badge.svg)](https://github.com/SECQUOIA/tamc/actions/workflows/coverage.yml)
 
 This library provides utilites for specifying and running 
 Monte Carlo sampling algorithms. It is primarily aimed for sampling 
@@ -84,3 +87,38 @@ pub struct PtIcmThermalSamples{
     pub suscept: Vec<Vec<Vec<f32>>>
 }
 ```
+
+## Building and Testing
+
+### Build the Project
+
+```bash
+# Debug build
+cargo build
+
+# Release build (optimized)
+cargo build --release
+```
+
+### Run Tests
+
+```bash
+cargo test
+```
+
+### Generate Coverage Report
+
+```bash
+# Install cargo-tarpaulin
+cargo install cargo-tarpaulin
+
+# Generate HTML report
+cargo tarpaulin --out Html --output-dir coverage
+
+# View report
+xdg-open coverage/tarpaulin-report.html
+```
+
+## Quick Start
+
+See [QUICKSTART.md](QUICKSTART.md) for detailed setup and usage instructions.
